@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piaa's Diet Companion - Strength, Curves & Energy</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Poppins & Playfair Display) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons for Beautiful Visuals -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Canvas Confetti for Celebration -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          animation: {
+            'bounce-slow': 'bounce 3s infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 3s ease-in-out infinite',
+            'wave': 'wave 2.5s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            wave: {
+              '0%, 100%': { transform: 'rotate(0deg)' },
+              '50%': { transform: 'rotate(6deg)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Premium smooth scroll & custom scrollbar */
+    html {
+      scroll-behavior: smooth;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fdf2f8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f472b6;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #db2777;
+    }
+    .custom-glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .text-gradient {
+      background: linear-gradient(to right, #db2777, #f43f5e, #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .bg-gradient-premium {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fff7ed 50%, #f0fdf4 100%);
+    }
+    .btn-gradient {
+      background: linear-gradient(135deg, #ec4899 0%, #f43f5e 50%, #ff7e5f 100%);
+    }
+  </style>
+</head>
+<body class="bg-gradient-premium min-h-screen text-slate-800 font-sans antialiased">
+
+  <!-- Floating Navigation / Header -->
+  <header class="sticky top-0 z-50 custom-glass border-b border-pink-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-rose-500 flex items-center justify-center text-white font-black text-xl shadow-md animate-pulse-slow">
+          P
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight text-gradient">PIAA'S DIET PLAN</h1>
+          <p class="text-[10px] text-rose-500 font-bold tracking-wider uppercase flex items-center">
+            <i class="fa-solid fa-heart text-rose-500 mr-1 animate-pulse"></i> Made by Maan for his PIAA
+          </p>
+        </div>
+      </div>
+      
+      <!-- Quick Dashboard Stats on Navbar -->
+      <div class="hidden md:flex items-center space-x-6">
+        <div class="text-center">
+          <p class="text-[10px] text-slate-500 uppercase font-semibold">Active Profile</p>
+          <p class="text-sm font-bold text-slate-700">30 Yrs • 54 Kg</p>
+        </div>
+        <div class="h-8 w-[1px] bg-pink-100"></div>
+        <div class="text-center">
+          <p class="text-[10px] text-slate-500 uppercase font-semibold">Today's Progress</p>
+          <div class="flex items-center space-x-2">
+            <div class="w-24 bg-pink-100 rounded-full h-2 overflow-hidden">
+              <div id="nav-progress-bar" class="bg-pink-500 h-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <span id="nav-progress-text" class="text-xs font-bold text-pink-600">0/9</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <button onclick="triggerConfetti()" class="p-2 rounded-full hover:bg-rose-50 text-rose-500 transition-colors" title="Celebrate Progress!">
+          <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+        </button>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-pink-100 text-pink-800 animate-bounce">
+          <i class="fa-solid fa-fire mr-1 text-orange-500"></i> Active Plan
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+    <div class="relative overflow-hidden bg-gradient-to-br from-pink-500 via-rose-500 to-orange-400 rounded-3xl text-white shadow-2xl p-6 sm:p-10 mb-8 transform transition-transform duration-300 hover:scale-[1.01]">
+      <!-- Background SVG shapes for premium artistic feel -->
+      <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-y-12 translate-x-12">
+        <i class="fa-solid fa-dumbbell text-[220px]"></i>
+      </div>
+      <div class="absolute left-0 top-0 opacity-10 pointer-events-none transform -translate-y-12 -translate-x-12">
+        <i class="fa-solid fa-apple-whole text-[180px]"></i>
+      </div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Text -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-white/20 backdrop-blur-md text-white font-semibold text-xs px-4 py-1.5 rounded-full uppercase tracking-wider">
+              Personalized Nutrition Guide
+            </span>
+            <span class="bg-pink-600/30 backdrop-blur-md text-pink-100 font-bold text-xs px-4 py-1.5 rounded-full tracking-wider flex items-center">
+              <i class="fa-solid fa-heart text-pink-300 mr-1.5 animate-pulse"></i> Made By Maan for his PIAA
+            </span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold font-serif leading-tight">
+            Hey Piaa! Let's build your <span class="underline decoration-pink-300 decoration-wavy">glowing strength</span>. ✨
+          </h2>
+          <p class="text-rose-100 text-sm sm:text-base max-w-xl">
+            This premium plan is carefully tailored to support your goals of **muscle gain**, **improved recovery**, elevated energy levels, and building **healthy curves and strength**. Let's crush this!
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <span class="bg-white/10 backdrop-blur-sm px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-white/20">
+              <i class="fa-solid fa-dumbbell mr-1.5 text-orange-200"></i> Muscle Gain
+            </span>
+            <span class="bg-white/10 backdrop-blur-sm px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-white/20">
+              <i class="fa-solid fa-bolt mr-1.5 text-yellow-200"></i> High Energy
+            </span>
+            <span class="bg-white/10 backdrop-blur-sm px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-white/20">
+              <i class="fa-solid fa-heart-pulse mr-1.5 text-pink-200"></i> Recovery Pro
+            </span>
+            <span class="bg-white/10 backdrop-blur-sm px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-white/20">
+              <i class="fa-solid fa-child mr-1.5 text-emerald-200"></i> Healthy Curves
+            </span>
+          </div>
+        </div>
+
+        <!-- Metric Profile Cards -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/20 transition-all duration-300">
+            <p class="text-xs text-rose-200 uppercase font-bold tracking-wider">Current Weight</p>
+            <p class="text-3xl font-extrabold mt-1">54 <span class="text-base font-normal">kg</span></p>
+            <p class="text-[10px] text-rose-100 mt-2">Targeting lean curves</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/20 transition-all duration-300">
+            <p class="text-xs text-rose-200 uppercase font-bold tracking-wider">Age Profile</p>
+            <p class="text-3xl font-extrabold mt-1">30 <span class="text-base font-normal">yrs</span></p>
+            <p class="text-[10px] text-rose-100 mt-2">Prime metabolic health</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/20 transition-all duration-300">
+            <p class="text-xs text-rose-200 uppercase font-bold tracking-wider">Diet Style</p>
+            <p class="text-lg font-bold mt-1 text-emerald-300"><i class="fa-solid fa-leaf mr-1"></i> Pure Veg</p>
+            <p class="text-[10px] text-rose-100 mt-2">Premium dairy & plant proteins</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 hover:bg-white/20 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <p class="text-xs text-rose-200 uppercase font-bold tracking-wider">Gym Slot</p>
+              <p class="text-lg font-bold mt-1"><i class="fa-solid fa-clock mr-1 text-orange-200"></i> 7:00-8:00</p>
+            </div>
+            <p class="text-[10px] text-rose-100 mt-2">PM Peak Workout</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+    <div class="bg-pink-100/50 p-1.5 rounded-2xl flex flex-wrap gap-1 justify-between sm:justify-start">
+      <button onclick="switchTab('timeline')" id="tab-timeline" class="tab-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 flex items-center space-x-2 bg-white text-pink-600 shadow-sm border border-pink-100">
+        <i class="fa-solid fa-calendar-day"></i> <span>Daily Timeline</span>
+      </button>
+      <button onclick="switchTab('calculator')" id="tab-calculator" class="tab-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 flex items-center space-x-2 text-slate-600 hover:text-pink-600">
+        <i class="fa-solid fa-calculator"></i> <span>Protein Builder</span>
+      </button>
+      <button onclick="switchTab('swaps')" id="tab-swaps" class="tab-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 flex items-center space-x-2 text-slate-600 hover:text-pink-600">
+        <i class="fa-solid fa-basket-shopping"></i> <span>Food Guide</span>
+      </button>
+      <button onclick="switchTab('workout')" id="tab-workout" class="tab-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 flex items-center space-x-2 text-slate-600 hover:text-pink-600">
+        <i class="fa-solid fa-dumbbell"></i> <span>Gym & Recovery</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER FOR TABS -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+
+    <!-- TAB 1: DAILY TIMELINE -->
+    <section id="pane-timeline" class="tab-pane space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Meal Cards Column (Left 8) -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="flex items-center justify-between">
+            <h3 class="text-2xl font-extrabold text-slate-800 flex items-center space-x-2">
+              <i class="fa-solid fa-clock-rotate-left text-pink-500"></i>
+              <span>Interactive Meal Timeline</span>
+            </h3>
+            <span class="text-xs text-slate-500 font-semibold italic">Tap checkmarks when finished eating!</span>
+          </div>
+
+          <!-- Chronological Diet Roadmap -->
+          <div class="space-y-4">
+            
+            <!-- 1. EARLY MORNING -->
+            <div class="meal-card group bg-white hover:bg-rose-50/20 border-2 border-transparent hover:border-pink-200 rounded-3xl p-5 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden" id="meal-card-1">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start space-x-4">
+                  <div class="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-500 text-xl font-bold shrink-0">
+                    <i class="fa-solid fa-mug-hot"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-xs font-bold text-orange-500 uppercase tracking-wider">7:00 AM</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-100 text-pink-600 uppercase">Early Morning</span>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-slate-800 mt-0.5">Healthy Fats & Digestion Kickstart</h4>
+                    
+                    <p class="text-sm text-slate-600 mt-2 font-medium">
+                      <i class="fa-solid fa-droplet text-blue-400 mr-1"></i> Warm water + 5 almonds & 2 walnuts.
+                    </p>
+                    <p class="text-xs text-emerald-600 font-semibold mt-2 flex items-center">
+                      <i class="fa-solid fa-circle-check mr-1 text-emerald-500"></i> Purpose: Awaken digestion and load active premium brain fats.
+                    </p>
+                  </div>
+                </div>
+                <!-- Interactive Action Button -->
+                <button onclick="toggleMealComplete(1)" class="meal-check-btn w-10 h-10 rounded-2xl border-2 border-pink-200 hover:border-pink-500 flex items-center justify-center text-slate-300 hover:text-pink-500 hover:bg-pink-50 transition-all duration-300" id="check-btn-1">
+                  <i class="fa-solid fa-check text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. BREAKFAST -->
+            <div class="meal-card group bg-white hover:bg-rose-50/20 border-2 border-transparent hover:border-pink-200 rounded-3xl p-5 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden" id="meal-card-2">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start space-x-4">
+                  <div class="w-12 h-12 rounded-2xl bg-pink-100 flex items-center justify-center text-pink-500 text-xl font-bold shrink-0">
+                    <i class="fa-solid fa-wheat-awn"></i>
+                  </div>
+                  <div class="w-full">
+                    <div class="flex items-center space-x-2">
+                      <span class="text-xs font-bold text-pink-500 uppercase tracking-wider">9:00 AM</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-100 text-pink-600 uppercase">Breakfast</span>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-slate-800 mt-0.5">High Calorie Energy Fuel</h4>
+                    <p class="text-xs text-slate-500 mt-1">Select one option you would like to enjoy today:</p>
+                    
+                    <!-- Interactive Option Swappers -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mt-3">
+                      <label class="border border-pink-100 bg-pink-50/30 p-3 rounded-xl cursor-pointer hover:border-pink-400 block transition-all duration-200">
+                        <input type="radio" name="breakfast-opt" class="mr-1.5 accent-pink-500">
+                        <span class="text-xs font-bold text-slate-800 block">Option 1</span>
+                        <span class="text-xs text-slate-600 block mt-1">Paneer sandwich / Besan Chilla + Banana shake with milk</span>
+                      </label>
+                      <label class="border border-slate-100 p-3 rounded-xl cursor-pointer hover:border-pink-400 block transition-all duration-200">
+                        <input type="radio" name="breakfast-opt" class="mr-1.5 accent-pink-500">
+                        <span class="text-xs font-bold text-slate-800 block">Option 2</span>
+                        <span class="text-xs text-slate-600 block mt-1">Poha + Peanut, Curd, Banana</span>
+                      </label>
+                      <label class="border border-slate-100 p-3 rounded-xl cursor-pointer hover:border-pink-400 block transition-all duration-200">
+                        <input type="radio" name="breakfast-opt" class="mr-1.5 accent-pink-500">
+                        <span class="text-xs font-bold text-slate-800 block">Option 3</span>
+                        <span class="text-xs text-slate-600 block mt-1">Oats with milk, dry fruits & honey</span>
+                      </label>
+                    </div>
+                    <p class="text-xs text-emerald-600 font-semibold mt-3 flex items-center">
+                      <i class="fa-solid fa-circle-check mr-1 text-emerald-500"></i> Purpose: High Protein & clean carbohydrates for steady morning energy.
+                    </p>
+                  </div>
+                </div>
+                <button onclick="toggleMealComplete(2)" class="meal-check-btn w-10 h-10 rounded-2xl border-2 border-pink-200 hover:border-pink-500 flex items-center justify-center text-slate-300 hover:text-pink-500 hover:bg-pink-50 transition-all duration-300" id="check-btn-2">
+                  <i class="fa-solid fa-check text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. MID-MORNING SNACK -->
+            <div class="meal-card group bg-white hover:bg-rose-50/20 border-2 border-transparent hover:border-pink-200 rounded-3xl p-5 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden" id="meal-card-3">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start space-x-4">
+                  <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-600 text-xl font-bold shrink-0">
+                    <i class="fa-solid fa-apple-whole"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-xs font-bold text-amber-500 uppercase tracking-wider">11:00 AM</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-100 text-pink-600 uppercase">Mid-Morning</span>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-slate-800 mt-0.5">Energy Maintenance</h4>
+                    <p class="text-sm text-slate-600 mt-2 font-medium">
+                      Fresh colorful Fruit Bowl + Peanut Chikki.
+                    </p>
+                    <p class="text-xs text-emerald-600 font-semibold mt-2 flex items-center">
+                      <i class="fa-solid fa-circle-check mr-1 text-emerald-500"></i> Purpose: High fibers, vital minerals & sustained glycemic levels.
+                    </p>
+                  </div>
+                </div>
+                <button onclick="toggleMealComplete(3)" class="meal-check-btn w-10 h-10 rounded-2xl border-2 border-pink-200 hover:border-pink-500 flex items-center justify-center text-slate-300 hover:text-pink-500 hover:bg-pink-50 transition-all duration-300" id="check-btn-3">
+                  <i class="fa-solid fa-check text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. LUNCH -->
+            <div class="meal-card group bg-white hover:bg-rose-50/20 border-2 border-transparent hover:border-pink-200 rounded-3xl p-5 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden" id="meal-card-4">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start space-x-4">
+                  <div class="w-12 h-12 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 text-xl font-bold shrink-0">
+                    <i class="fa-solid fa-bowl-food"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-xs font-bold text-orange-500 uppercase tracking-wider">1:30 PM</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-100 text-pink-600 uppercase">Lunch Power</span>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-slate-800 mt-0.5">Main Powerhouse Meal</h4>
+                    <div class="bg-orange-50/50 rounded-xl p-3 mt-3 border border-orange-100 space-y-1.5">
+                      <div class="flex items-center space-x-2 text-xs text-slate-700 font-bold">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span>
+                        <span>2-3 Roti + 1 Bowl premium Rice</span>
+                      </div>
+                      <div class="flex items-center space-x-2 text-xs text-slate-700 font-bold">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span>
+                        <span>Rich yellow/black Dal + Soft Paneer (100g)</span>
+                      </div>
+                      <div class="flex items-center space-x-2 text-xs text-slate-700 font-bold">
+                        <span class="w-1.5 h-1.5 bg-orange-500 rounded-full"></span>
+                        <span>High protein Soya Chunks + Fresh home Curd</span>
+                      </div>
+                    </div>
+                    <p class="text-xs text-emerald-600 font-semibold mt-3 flex items-center">
+                      <i class="fa-solid fa-circle-check mr-1 text-emerald-500"></i> Purpose: Core macro loading for peak muscular nourishment.
+                    </p>
+                  </div>
+                </div>
+                <button onclick="toggleMealComplete(4)" class="meal-check-btn w-10 h-10 rounded-2xl border-2 border-pink-200 hover:border-pink-500 flex items-center justify-center text-slate-300 hover:text-pink-500 hover:bg-pink-50 transition-all duration-300" id="check-btn-4">
+                  <i class="fa-solid fa-check text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 5. EVENING SNACK -->
+            <div class="meal-card group bg-white hover:bg-rose-50/20 border-2 border-transparent hover:border-pink-200 rounded-3xl p-5 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden" id="meal-card-5">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start space-x-4">
+                  <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-600 text-xl font-bold shrink-0">
+                    <i class="fa-solid fa-bread-slice"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-xs font-bold text-amber-500 uppercase tracking-wider">4:30 PM</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-100 text-pink-600 uppercase">Evening Refuel</span>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-slate-800 mt-0.5">High-Calorie Boost</h4>
+                    <p class="text-sm text-slate-600 mt-2 font-medium">
+                      Fresh high-protein <span class="text-pink-600 font-bold">Sprouts Chaat</span> OR whole-wheat <span class="text-pink-600 font-bold">Peanut Butter Sandwich</span>.
+                    </p>
+                    <p class="text-xs text-emerald-600 font-semibold mt-2 flex items-center">
+                      <i class="fa-solid fa-circle-check mr-1 text-emerald-500"></i> Purpose: Maintain positive caloric surplus for active muscle generation.
+                    </p>
+                  </div>
+                </div>
+                <button onclick="toggleMealComplete(5)" class="meal-check-btn w-10 h-10 rounded-2xl border-2 border-pink-200 hover:border-pink-500 flex items-center justify-center text-slate-300 hover:text-pink-500 hover:bg-pink-50 transition-all duration-300" id="check-btn-5">
+                  <i class="fa-solid fa-check text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 6. PRE-WORKOUT -->
+            <div class="meal-card group bg-white hover:bg-rose-50/20 border-2 border-transparent hover:border-pink-200 rounded-3xl p-5 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden" id="meal-card-6">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start space-x-4">
+                  <div class="w-12 h-12 rounded-2xl bg-rose-100 flex items-center justify-center text-rose-500 text-xl font-bold shrink-0">
+                    <i class="fa-solid fa-bolt"></i>
+                  </div>
+                  <div class="w-full">
+                    <div class="flex items-center space-x-2">
+                      <span class="text-xs font-bold text-rose-500 uppercase tracking-wider">6:00 PM</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-600 uppercase">Pre-Workout</span>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-slate-800 mt-0.5">High Performance Energy</h4>
+                    <p class="text-xs text-slate-500 mt-1">Select energy driver for today:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mt-3">
+                      <label class="border border-pink-100 bg-pink-50/30 p-2.5 rounded-xl cursor-pointer hover:border-pink-400 block transition-all duration-200">
+                        <input type="radio" name="pre-workout-opt" class="mr-1 accent-pink-500">
+                        <span class="text-xs font-bold text-slate-800">Option 1</span>
+                        <span class="text-[11px] text-slate-600 block mt-0.5">Banana + Clean Black Coffee</span>
+                      </label>
+                      <label class="border border-slate-100 p-2.5 rounded-xl cursor-pointer hover:border-pink-400 block transition-all duration-200">
+                        <input type="radio" name="pre-workout-opt" class="mr-1 accent-pink-500">
+                        <span class="text-xs font-bold text-slate-800">Option 2</span>
+                        <span class="text-[11px] text-slate-600 block mt-0.5">Peanut Butter Bread Toast</span>
+                      </label>
+                      <label class="border border-slate-100 p-2.5 rounded-xl cursor-pointer hover:border-pink-400 block transition-all duration-200">
+                        <input type="radio" name="pre-workout-opt" class="mr-1 accent-pink-500">
+                        <span class="text-xs font-bold text-slate-800">Option 3</span>
+                        <span class="text-[11px] text-slate-600 block mt-0.5">Premium Arabian Dates</span>
+                      </label>
+                    </div>
+                    <p class="text-xs text-emerald-600 font-semibold mt-3 flex items-center">
+                      <i class="fa-solid fa-circle-check mr-1 text-emerald-500"></i> Purpose: Glycogen optimization for heavy lifting & stamina.
+                    </p>
+                  </div>
+                </div>
+                <button onclick="toggleMealComplete(6)" class="meal-check-btn w-10 h-10 rounded-2xl border-2 border-pink-200 hover:border-pink-500 flex items-center justify-center text-slate-300 hover:text-pink-500 hover:bg-pink-50 transition-all duration-300" id="check-btn-6">
+                  <i class="fa-solid fa-check text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 7. GYM HOUR BANNER (Non-checkable but informative) -->
+            <div class="bg-gradient-to-r from-slate-800 to-slate-900 text-white rounded-3xl p-5 shadow-lg border border-slate-700 relative overflow-hidden flex items-center justify-between">
+              <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 rounded-2xl bg-orange-500 flex items-center justify-center text-white text-xl animate-bounce-slow">
+                  <i class="fa-solid fa-dumbbell"></i>
+                </div>
+                <div>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-xs font-extrabold text-orange-400 tracking-wider">7:00 PM - 8:00 PM</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-300">Active Workout</span>
+                  </div>
+                  <h4 class="text-lg font-bold mt-0.5">Peak Gym Performance Session</h4>
+                  <p class="text-xs text-slate-300">Focus on compound movements & targeted muscle strength.</p>
+                </div>
+              </div>
+              <button onclick="switchTab('workout')" class="text-xs bg-orange-500 hover:bg-orange-600 text-white font-extrabold py-2 px-4 rounded-xl transition-all duration-200 shadow-md">
+                Launch Hub
+              </button>
+            </div>
+
+            <!-- 8. POST-WORKOUT RECOVERY -->
+            <div class="meal-card group bg-white hover:bg-rose-50/20 border-2 border-transparent hover:border-pink-200 rounded-3xl p-5 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden" id="meal-card-7">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start space-x-4">
+                  <div class="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600 text-xl font-bold shrink-0">
+                    <i class="fa-solid fa-glass-water-droplet"></i>
+                  </div>
+                  <div class="w-full">
+                    <div class="flex items-center space-x-2">
+                      <span class="text-xs font-bold text-emerald-500 uppercase tracking-wider">8:15 PM</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-600 uppercase">Post-Workout</span>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-slate-800 mt-0.5">Muscle Synthesis & Growth Recovery</h4>
+                    <p class="text-xs text-slate-500 mt-1">Select today's recovery meal:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mt-3">
+                      <label class="border border-emerald-100 bg-emerald-50/30 p-2.5 rounded-xl cursor-pointer hover:border-emerald-400 block transition-all duration-200">
+                        <input type="radio" name="post-workout-opt" class="mr-1 accent-emerald-500">
+                        <span class="text-xs font-bold text-slate-800">Option 1</span>
+                        <span class="text-[11px] text-slate-600 block mt-0.5">Creamy Banana Shake</span>
+                      </label>
+                      <label class="border border-slate-100 p-2.5 rounded-xl cursor-pointer hover:border-emerald-400 block transition-all duration-200">
+                        <input type="radio" name="post-workout-opt" class="mr-1 accent-emerald-500">
+                        <span class="text-xs font-bold text-slate-800">Option 2</span>
+                        <span class="text-[11px] text-slate-600 block mt-0.5">Boiled Soya Chunks + Fresh Curd</span>
+                      </label>
+                      <label class="border border-slate-100 p-2.5 rounded-xl cursor-pointer hover:border-emerald-400 block transition-all duration-200">
+                        <input type="radio" name="post-workout-opt" class="mr-1 accent-emerald-500">
+                        <span class="text-xs font-bold text-slate-800">Option 3</span>
+                        <span class="text-[11px] text-slate-600 block mt-0.5">Fresh Protein Sprouts Chaat</span>
+                      </label>
+                    </div>
+                    <p class="text-xs text-emerald-600 font-semibold mt-3 flex items-center">
+                      <i class="fa-solid fa-circle-check mr-1 text-emerald-500"></i> Purpose: Fast protein replenishment to stop muscle catabolism immediately.
+                    </p>
+                  </div>
+                </div>
+                <button onclick="toggleMealComplete(7)" class="meal-check-btn w-10 h-10 rounded-2xl border-2 border-pink-200 hover:border-pink-500 flex items-center justify-center text-slate-300 hover:text-pink-500 hover:bg-pink-50 transition-all duration-300" id="check-btn-7">
+                  <i class="fa-solid fa-check text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 9. DINNER -->
+            <div class="meal-card group bg-white hover:bg-rose-50/20 border-2 border-transparent hover:border-pink-200 rounded-3xl p-5 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden" id="meal-card-8">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start space-x-4">
+                  <div class="w-12 h-12 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-500 text-xl font-bold shrink-0">
+                    <i class="fa-solid fa-plate-wheat"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-xs font-bold text-blue-500 uppercase tracking-wider">9:00 PM</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-100 text-pink-600 uppercase">Dinner</span>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-slate-800 mt-0.5">High-Protein Cozy Dinner</h4>
+                    <p class="text-sm text-slate-600 mt-2 font-medium">
+                      Freshly prepared warm <span class="text-pink-600 font-bold">Roti</span>, piping hot <span class="text-pink-600 font-bold">Dal</span>, paired with baked/grilled <span class="text-pink-600 font-bold">Tofu or Paneer</span>.
+                    </p>
+                    <p class="text-xs text-emerald-600 font-semibold mt-2 flex items-center">
+                      <i class="fa-solid fa-circle-check mr-1 text-emerald-500"></i> Purpose: High-protein, nutrient-rich food to fuel slow-digesting nightly growth.
+                    </p>
+                  </div>
+                </div>
+                <button onclick="toggleMealComplete(8)" class="meal-check-btn w-10 h-10 rounded-2xl border-2 border-pink-200 hover:border-pink-500 flex items-center justify-center text-slate-300 hover:text-pink-500 hover:bg-pink-50 transition-all duration-300" id="check-btn-8">
+                  <i class="fa-solid fa-check text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 10. BEFORE SLEEP -->
+            <div class="meal-card group bg-white hover:bg-rose-50/20 border-2 border-transparent hover:border-pink-200 rounded-3xl p-5 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden" id="meal-card-9">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-start space-x-4">
+                  <div class="w-12 h-12 rounded-2xl bg-yellow-100 flex items-center justify-center text-yellow-600 text-xl font-bold shrink-0">
+                    <i class="fa-solid fa-moon"></i>
+                  </div>
+                  <div>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-xs font-bold text-yellow-600 uppercase tracking-wider">10:30 PM</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-100 text-pink-600 uppercase">Night Cap</span>
+                    </div>
+                    <h4 class="text-lg font-extrabold text-slate-800 mt-0.5">Soma & Muscle Recovery</h4>
+                    <p class="text-sm text-slate-600 mt-2 font-medium">
+                      One cup warm <span class="text-amber-500 font-bold">Haldi Milk</span> (Turmeric milk).
+                    </p>
+                    <p class="text-xs text-emerald-600 font-semibold mt-2 flex items-center">
+                      <i class="fa-solid fa-circle-check mr-1 text-emerald-500"></i> Purpose: Deep anti-inflammatory recovery and restful sleep induction.
+                    </p>
+                  </div>
+                </div>
+                <button onclick="toggleMealComplete(9)" class="meal-check-btn w-10 h-10 rounded-2xl border-2 border-pink-200 hover:border-pink-500 flex items-center justify-center text-slate-300 hover:text-pink-500 hover:bg-pink-50 transition-all duration-300" id="check-btn-9">
+                  <i class="fa-solid fa-check text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right Side Panel: Interactive Widgets (Right 4) -->
+        <div class="lg:col-span-4 space-y-6">
+          
+          <!-- Motivation Card -->
+          <div class="bg-gradient-to-br from-pink-50 to-orange-50 border border-pink-100 rounded-3xl p-6 text-center shadow-sm relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-24 h-24 bg-pink-100 rounded-full blur-xl"></div>
+            <i class="fa-solid fa-quote-left text-pink-300 text-3xl block mb-2"></i>
+            <h4 class="text-lg font-extrabold text-slate-800" id="quote-title">"Action leads to Curves!"</h4>
+            <p class="text-sm text-slate-600 mt-2 italic" id="quote-text">Consistency pays off. Nourish your muscles and get ready to lift heavy!</p>
+            <div class="mt-4 flex justify-center">
+              <button onclick="newQuote()" class="text-xs font-bold text-pink-500 bg-white border border-pink-200 py-1.5 px-3 rounded-lg hover:bg-pink-50 transition-all duration-150">
+                <i class="fa-solid fa-rotate-right mr-1"></i> Give Me Boost
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Water Tracker Widget -->
+          <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-sm flex flex-col items-center">
+            <h4 class="text-base font-extrabold text-slate-800 text-center flex items-center justify-center space-x-1.5">
+              <i class="fa-solid fa-droplet text-blue-500"></i>
+              <span>Hydration Tracker</span>
+            </h4>
+            <p class="text-xs text-slate-500 text-center mt-1">Sustained recovery requires pristine water intake.</p>
+            
+            <!-- Beautiful animated glass of water -->
+            <div class="my-6 relative w-24 h-36 bg-slate-100 border-4 border-slate-300 rounded-b-3xl rounded-t-lg overflow-hidden flex items-end justify-center shadow-inner">
+              <div id="water-wave" class="w-full bg-gradient-to-t from-blue-400 to-blue-300 transition-all duration-500 ease-out flex items-center justify-center text-white font-extrabold text-lg relative" style="height: 20%;">
+                <span id="water-pct" class="z-10">20%</span>
+                <!-- Internal wave visual overlay -->
+                <div class="absolute top-0 left-0 right-0 h-2 bg-blue-200 opacity-60 animate-wave"></div>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <p class="text-2xl font-black text-slate-800"><span id="water-count">1</span> / 8 <span class="text-xs font-normal text-slate-500">Glasses</span></p>
+              <div class="flex space-x-2 mt-4">
+                <button onclick="modifyWater(-1)" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center transition-all">
+                  -
+                </button>
+                <button onclick="modifyWater(1)" class="px-5 h-10 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-bold flex items-center justify-center space-x-1 shadow-md hover:shadow-lg transition-all">
+                  <i class="fa-solid fa-plus text-xs"></i> <span>Drink</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Ring & Insights Widget -->
+          <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-sm">
+            <h4 class="text-base font-extrabold text-slate-800 mb-3 flex items-center space-x-2">
+              <i class="fa-solid fa-chart-line text-pink-500"></i>
+              <span>Today's Insights</span>
+            </h4>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                  <span>Meal Consistency</span>
+                  <span id="insight-meals-text">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2">
+                  <div id="insight-meals-bar" class="bg-pink-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                  <span>Hydration Target</span>
+                  <span id="insight-water-text">12%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2">
+                  <div id="insight-water-bar" class="bg-blue-500 h-2 rounded-full transition-all duration-500" style="width: 12.5%"></div>
+                </div>
+              </div>
+              <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100">
+                <p class="text-xs text-slate-700 font-medium">
+                  🌟 <strong class="text-emerald-800 font-bold">Piaa's Protip:</strong> Ensure you hit at least 4 key high-protein milestones today to unlock peak muscle synthesis!
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: PROTEIN BUILDER CALCULATOR -->
+    <section id="pane-calculator" class="tab-pane hidden space-y-8">
+      <div class="bg-white border border-pink-100 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="bg-orange-100 text-orange-600 font-bold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wider">
+            Interactive Meal Composer
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-2 font-serif">Piaa's High-Protein Plate</h3>
+          <p class="text-sm text-slate-500 mt-1">Tap on any delicious source to construct your meal and automatically compute its raw protein content!</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left: High Protein Foods (8 Cols) -->
+          <div class="lg:col-span-8 space-y-4">
+            <h4 class="text-sm font-extrabold text-slate-500 uppercase tracking-wider">Vegetarian Protein Library</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              
+              <!-- Item: Paneer -->
+              <div onclick="addProteinItem('Paneer', 18)" class="cursor-pointer group bg-gradient-to-br from-pink-50/20 to-orange-50/20 hover:from-pink-50 hover:to-orange-100/50 border border-slate-100 hover:border-pink-300 rounded-2xl p-4 flex items-center justify-between transition-all duration-200 hover:-translate-y-1">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl font-bold group-hover:scale-110 transition-transform">
+                    🥛
+                  </div>
+                  <div>
+                    <h5 class="text-sm font-bold text-slate-800">Paneer (100g)</h5>
+                    <p class="text-xs text-slate-500">Delicious cubed cottage cheese</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-pink-100 text-pink-700">
+                    +18g Pro
+                  </span>
+                </div>
+              </div>
+
+              <!-- Item: Soya Chunks -->
+              <div onclick="addProteinItem('Soya Chunks', 25)" class="cursor-pointer group bg-gradient-to-br from-pink-50/20 to-orange-50/20 hover:from-pink-50 hover:to-orange-100/50 border border-slate-100 hover:border-pink-300 rounded-2xl p-4 flex items-center justify-between transition-all duration-200 hover:-translate-y-1">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold group-hover:scale-110 transition-transform">
+                    🥜
+                  </div>
+                  <div>
+                    <h5 class="text-sm font-bold text-slate-800">Soya Chunks (50g dry)</h5>
+                    <p class="text-xs text-slate-500">Vegetarian gold protein powerhouse</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-pink-100 text-pink-700">
+                    +25g Pro
+                  </span>
+                </div>
+              </div>
+
+              <!-- Item: Milk -->
+              <div onclick="addProteinItem('Milk', 8)" class="cursor-pointer group bg-gradient-to-br from-pink-50/20 to-orange-50/20 hover:from-pink-50 hover:to-orange-100/50 border border-slate-100 hover:border-pink-300 rounded-2xl p-4 flex items-center justify-between transition-all duration-200 hover:-translate-y-1">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl font-bold group-hover:scale-110 transition-transform">
+                    🥛
+                  </div>
+                  <div>
+                    <h5 class="text-sm font-bold text-slate-800">Milk (1 glass)</h5>
+                    <p class="text-xs text-slate-500">High calcium shake base</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-pink-100 text-pink-700">
+                    +8g Pro
+                  </span>
+                </div>
+              </div>
+
+              <!-- Item: Greek Yogurt -->
+              <div onclick="addProteinItem('Greek Yogurt', 10)" class="cursor-pointer group bg-gradient-to-br from-pink-50/20 to-orange-50/20 hover:from-pink-50 hover:to-orange-100/50 border border-slate-100 hover:border-pink-300 rounded-2xl p-4 flex items-center justify-between transition-all duration-200 hover:-translate-y-1">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl font-bold group-hover:scale-110 transition-transform">
+                    🥣
+                  </div>
+                  <div>
+                    <h5 class="text-sm font-bold text-slate-800">Greek Yogurt</h5>
+                    <p class="text-xs text-slate-500">Creamy premium protein curd</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-pink-100 text-pink-700">
+                    +10g Pro
+                  </span>
+                </div>
+              </div>
+
+              <!-- Item: Sprouts -->
+              <div onclick="addProteinItem('Sprouts', 9)" class="cursor-pointer group bg-gradient-to-br from-pink-50/20 to-orange-50/20 hover:from-pink-50 hover:to-orange-100/50 border border-slate-100 hover:border-pink-300 rounded-2xl p-4 flex items-center justify-between transition-all duration-200 hover:-translate-y-1">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl font-bold group-hover:scale-110 transition-transform">
+                    🌱
+                  </div>
+                  <div>
+                    <h5 class="text-sm font-bold text-slate-800">Sprouts</h5>
+                    <p class="text-xs text-slate-500">Live active sprouted seeds</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-pink-100 text-pink-700">
+                    +9g Pro
+                  </span>
+                </div>
+              </div>
+
+              <!-- Item: Peanut Butter -->
+              <div onclick="addProteinItem('Peanut Butter', 8)" class="cursor-pointer group bg-gradient-to-br from-pink-50/20 to-orange-50/20 hover:from-pink-50 hover:to-orange-100/50 border border-slate-100 hover:border-pink-300 rounded-2xl p-4 flex items-center justify-between transition-all duration-200 hover:-translate-y-1">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-yellow-100 text-yellow-600 flex items-center justify-center text-xl font-bold group-hover:scale-110 transition-transform">
+                    🥜
+                  </div>
+                  <div>
+                    <h5 class="text-sm font-bold text-slate-800">Peanut Butter (2 tbsp)</h5>
+                    <p class="text-xs text-slate-500">Premium active recovery fats</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-pink-100 text-pink-700">
+                    +8g Pro
+                  </span>
+                </div>
+              </div>
+
+              <!-- Item: Curd -->
+              <div onclick="addProteinItem('Curd', 6)" class="cursor-pointer group bg-gradient-to-br from-pink-50/20 to-orange-50/20 hover:from-pink-50 hover:to-orange-100/50 border border-slate-100 hover:border-pink-300 rounded-2xl p-4 flex items-center justify-between transition-all duration-200 hover:-translate-y-1">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl font-bold group-hover:scale-110 transition-transform">
+                    🍶
+                  </div>
+                  <div>
+                    <h5 class="text-sm font-bold text-slate-800">Curd</h5>
+                    <p class="text-xs text-slate-500">Classic healthy gut base</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-pink-100 text-pink-700">
+                    +6g Pro
+                  </span>
+                </div>
+              </div>
+
+              <!-- Item: Besan Chilla -->
+              <div onclick="addProteinItem('Besan Chilla', 10)" class="cursor-pointer group bg-gradient-to-br from-pink-50/20 to-orange-50/20 hover:from-pink-50 hover:to-orange-100/50 border border-slate-100 hover:border-pink-300 rounded-2xl p-4 flex items-center justify-between transition-all duration-200 hover:-translate-y-1">
+                <div class="flex items-center space-x-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl font-bold group-hover:scale-110 transition-transform">
+                    🥞
+                  </div>
+                  <div>
+                    <h5 class="text-sm font-bold text-slate-800">Besan Chilla</h5>
+                    <p class="text-xs text-slate-500">Chickpea flour hot pancake</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-pink-100 text-pink-700">
+                    +10g Pro
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right: Visual Plate Composer (4 Cols) -->
+          <div class="lg:col-span-4 bg-slate-50 border border-slate-100 rounded-3xl p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="text-sm font-extrabold text-slate-700 uppercase tracking-wider">Your Plate Total</h4>
+              <button onclick="clearPlate()" class="text-xs text-rose-500 font-bold hover:underline">
+                Clear All
+              </button>
+            </div>
+
+            <!-- Plate Circle Mockup -->
+            <div class="w-48 h-48 rounded-full border-4 border-dashed border-pink-200 mx-auto my-6 flex flex-col items-center justify-center bg-white relative shadow-inner overflow-hidden">
+              <span class="text-xs text-slate-400 font-bold uppercase tracking-widest mb-1">Protein Synthesis</span>
+              <span id="plate-protein-value" class="text-4xl font-black text-pink-500">0</span>
+              <span class="text-xs font-bold text-slate-600">Grams Total</span>
+              
+              <!-- Floating dynamic counter item bubbles -->
+              <div id="plate-items-container" class="absolute inset-0 flex flex-wrap items-center justify-center gap-1 p-3 pointer-events-none opacity-20">
+                <!-- Dynamically filled background indicators -->
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-600">Piaa's Daily Goal Target (~80g)</span>
+                  <span id="plate-target-pct" class="text-pink-600">0% Reached</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                  <div id="plate-progress-bar" class="bg-gradient-to-r from-pink-500 to-orange-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- List of added ingredients -->
+              <div class="pt-4 border-t border-slate-200">
+                <p class="text-[11px] uppercase font-bold text-slate-400 tracking-wider mb-2">Selected Macros</p>
+                <div id="selected-list" class="space-y-1.5 max-h-40 overflow-y-auto">
+                  <p class="text-xs text-slate-400 italic text-center py-2">Select protein sources from left to populate your meal!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FOODS GUIDE (SWAPS & LISTS) -->
+    <section id="pane-swaps" class="tab-pane hidden space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Quick Interactive Grocery Checklist (4 Cols) -->
+        <div class="lg:col-span-4 bg-white border border-pink-100 rounded-3xl p-6 shadow-sm">
+          <h4 class="text-lg font-extrabold text-slate-800 flex items-center space-x-2">
+            <i class="fa-solid fa-cart-shopping text-pink-500"></i>
+            <span>Diet Grocery Planner</span>
+          </h4>
+          <p class="text-xs text-slate-500 mt-1">Tap standard food items to add them to your interactive kitchen shopping list.</p>
+          
+          <div class="mt-4 space-y-2 max-h-[420px] overflow-y-auto pr-1" id="grocery-items-box">
+            <!-- Dynamically populated from JS -->
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div class="text-xs font-bold text-slate-600">
+              Checked: <span id="grocery-checked-count">0</span>
+            </div>
+            <button onclick="clearCompletedGrocery()" class="text-xs text-pink-500 font-bold hover:underline">
+              Clear Selected
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Premium Food Recommendations (8 Cols) -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-sm">
+            <h3 class="text-xl font-extrabold text-slate-800 mb-2 flex items-center space-x-2">
+              <i class="fa-solid fa-circle-check text-emerald-500"></i>
+              <span>Foods Piaa Should Eat More Of</span>
+            </h3>
+            <p class="text-sm text-slate-500 mb-6">These clean fuels are ideal for maintaining cellular hydration, tissue recovery, and lean muscle volume.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              
+              <!-- Card: Protein Sources -->
+              <div class="bg-emerald-50/40 border border-emerald-100 rounded-2xl p-5 space-y-3 hover:bg-emerald-50 transition-colors">
+                <h4 class="text-sm font-extrabold text-emerald-800 uppercase tracking-wider flex items-center space-x-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                  <span>Proteins</span>
+                </h4>
+                <ul class="space-y-2 text-xs font-bold text-slate-700">
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-emerald-500"></i> <span>Paneer (Cottage Cheese)</span></li>
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-emerald-500"></i> <span>Soya Chunks</span></li>
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-emerald-500"></i> <span>Organic Tofu</span></li>
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-emerald-500"></i> <span>Milk & Fresh Curd</span></li>
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-emerald-500"></i> <span>Greek Yogurt</span></li>
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-emerald-500"></i> <span>Sprouts & Lentils</span></li>
+                </ul>
+              </div>
+
+              <!-- Card: Healthy Carbs -->
+              <div class="bg-blue-50/40 border border-blue-100 rounded-2xl p-5 space-y-3 hover:bg-blue-50 transition-colors">
+                <h4 class="text-sm font-extrabold text-blue-800 uppercase tracking-wider flex items-center space-x-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                  <span>Healthy Carbs</span>
+                </h4>
+                <ul class="space-y-2 text-xs font-bold text-slate-700">
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-blue-500"></i> <span>White & Brown Rice</span></li>
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-blue-500"></i> <span>Slow-Cooked Oats</span></li>
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-blue-500"></i> <span>Bananas & Potatoes</span></li>
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-blue-500"></i> <span>Sweet Potato (Yams)</span></li>
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-blue-500"></i> <span>Whole Wheat Bread</span></li>
+                </ul>
+              </div>
+
+              <!-- Card: Healthy Fats -->
+              <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-5 space-y-3 hover:bg-amber-50 transition-colors">
+                <h4 class="text-sm font-extrabold text-amber-800 uppercase tracking-wider flex items-center space-x-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                  <span>Healthy Fats</span>
+                </h4>
+                <ul class="space-y-2 text-xs font-bold text-slate-700">
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-amber-500"></i> <span>California Almonds</span></li>
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-amber-500"></i> <span>Rich Walnuts</span></li>
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-amber-500"></i> <span>Organic Peanut Butter</span></li>
+                  <li class="flex items-center space-x-2"><i class="fa-solid fa-angle-right text-amber-500"></i> <span>Cow Ghee (in moderation)</span></li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Section: Danger / To Avoid Warnings -->
+          <div class="bg-rose-50 border border-rose-100 rounded-3xl p-6 shadow-sm">
+            <h3 class="text-xl font-extrabold text-rose-800 mb-2 flex items-center space-x-2">
+              <i class="fa-solid fa-circle-exclamation text-rose-500"></i>
+              <span>Foods & Habits to Limit</span>
+            </h3>
+            <p class="text-sm text-rose-700/80 mb-4">To ensure clean cellular synthesis and prevent digestive bloating, strongly avoid these elements:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex items-start space-x-3 bg-white p-3.5 rounded-xl border border-rose-100">
+                <i class="fa-solid fa-ban text-rose-500 mt-0.5"></i>
+                <div>
+                  <h5 class="text-xs font-bold text-slate-800">Excess Cold Drinks & Chips</h5>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Highly carbonated sugars & sodium dehydrate active lean muscle tissue.</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-3 bg-white p-3.5 rounded-xl border border-rose-100">
+                <i class="fa-solid fa-ban text-rose-500 mt-0.5"></i>
+                <div>
+                  <h5 class="text-xs font-bold text-slate-800">Excess Bakery & Too Much Sugar</h5>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Causes insulin spike crashes, decreasing performance and focus.</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-3 bg-white p-3.5 rounded-xl border border-rose-100">
+                <i class="fa-solid fa-ban text-rose-500 mt-0.5"></i>
+                <div>
+                  <h5 class="text-xs font-bold text-slate-800">Skipping Designated Meals</h5>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Lowers metabolic levels & leads to muscular shrinkage due to glycogen exhaustion.</p>
+                </div>
+              </div>
+              <div class="flex items-start space-x-3 bg-white p-3.5 rounded-xl border border-rose-100">
+                <i class="fa-solid fa-ban text-rose-500 mt-0.5"></i>
+                <div>
+                  <h5 class="text-xs font-bold text-slate-800">High-Sodium Junk Food</h5>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Triggers systemic fluid retention, masking toned curves and energy levels.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 4: GYM & RECOVERY HUB -->
+    <section id="pane-workout" class="tab-pane hidden space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Interactive Session Timer (5 Cols) -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,_var(--tw-gradient-stops))] from-orange-500/10 via-transparent to-transparent pointer-events-none"></div>
+          
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1.5 rounded-full text-[10px] font-extrabold bg-orange-500/20 text-orange-400 border border-orange-500/30 uppercase tracking-widest">
+                Workout Companion
+              </span>
+              <span id="timer-status" class="text-xs text-slate-400 font-bold"><i class="fa-solid fa-circle text-orange-500 mr-1 text-[10px] animate-pulse"></i> Ready to Gym</span>
+            </div>
+
+            <div class="text-center my-6">
+              <p class="text-xs text-indigo-200 uppercase tracking-widest font-bold">Standard Workout Interval</p>
+              <h2 id="workout-timer-display" class="text-5xl font-black font-mono tracking-widest mt-1 text-orange-400">60:00</h2>
+              <p class="text-xs text-slate-400 mt-2">Active target slot: 7:00 PM - 8:00 PM</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex gap-3 justify-center">
+              <button id="btn-timer-toggle" onclick="toggleGymTimer()" class="px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm transition-all duration-200 flex items-center space-x-2 shadow-lg shadow-orange-500/30">
+                <i class="fa-solid fa-play"></i> <span>Start Session</span>
+              </button>
+              <button onclick="resetGymTimer()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm transition-all duration-150">
+                Reset
+              </button>
+            </div>
+
+            <!-- Pre/Post workout helper tags -->
+            <div class="bg-white/5 rounded-2xl p-4 border border-white/10 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-300 font-bold"><i class="fa-solid fa-circle-info mr-1 text-amber-400"></i> Pre-workout (6:00 PM):</span>
+                <span class="text-orange-300 font-semibold">Loaded Dates / PB</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-300 font-bold"><i class="fa-solid fa-circle-check mr-1 text-emerald-400"></i> Post-workout (8:15 PM):</span>
+                <span class="text-emerald-300 font-semibold">Banana Shake / Soya</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recovery Rules Guide (7 Cols) -->
+        <div class="lg:col-span-7 bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          <div>
+            <span class="bg-pink-100 text-pink-600 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+              Optimal Muscle Synthesis
+            </span>
+            <h3 class="text-2xl font-extrabold text-slate-800 mt-2 font-serif">Piaa's Muscle Synthesis Rules</h3>
+            <p class="text-sm text-slate-500 mt-1">Four physiological essentials to convert dietary fuel into tone, strength, and elegant curves.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <div class="border border-slate-100 p-4 rounded-2xl bg-pink-50/10 space-y-1">
+              <div class="w-8 h-8 rounded-xl bg-pink-100 text-pink-500 flex items-center justify-center font-bold text-sm mb-2">
+                1
+              </div>
+              <h5 class="text-sm font-bold text-slate-800">Water Synthesis</h5>
+              <p class="text-xs text-slate-500 leading-relaxed">Muscle tissue is ~75% water. Drinking your 8 full glasses daily directly prevents catabolic breakdown.</p>
+            </div>
+
+            <div class="border border-slate-100 p-4 rounded-2xl bg-pink-50/10 space-y-1">
+              <div class="w-8 h-8 rounded-xl bg-pink-100 text-pink-500 flex items-center justify-center font-bold text-sm mb-2">
+                2
+              </div>
+              <h5 class="text-sm font-bold text-slate-800">The 30-Min Post Window</h5>
+              <p class="text-xs text-slate-500 leading-relaxed">Consuming your Banana Shake or Soya post-workout optimizes active glycogen storage instantly.</p>
+            </div>
+
+            <div class="border border-slate-100 p-4 rounded-2xl bg-pink-50/10 space-y-1">
+              <div class="w-8 h-8 rounded-xl bg-pink-100 text-pink-500 flex items-center justify-center font-bold text-sm mb-2">
+                3
+              </div>
+              <h5 class="text-sm font-bold text-slate-800">Sleep Growth (Deep REM)</h5>
+              <p class="text-xs text-slate-500 leading-relaxed">Piaa's overnight recovery is fueled by the Before Sleep Haldi Milk. Rest at least 7-8 hours daily.</p>
+            </div>
+
+            <div class="border border-slate-100 p-4 rounded-2xl bg-pink-50/10 space-y-1">
+              <div class="w-8 h-8 rounded-xl bg-pink-100 text-pink-500 flex items-center justify-center font-bold text-sm mb-2">
+                4
+              </div>
+              <h5 class="text-sm font-bold text-slate-800">The Progressive Load</h5>
+              <p class="text-xs text-slate-500 leading-relaxed">Nourish muscles with high proteins (Paneer, Sprouts) to support incremental workout strength.</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-12 text-center border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div class="flex justify-center space-x-3 items-center">
+        <div class="w-8 h-8 rounded-full bg-pink-500 text-white flex items-center justify-center font-bold">P</div>
+        <span class="text-white font-extrabold text-sm tracking-widest">PIAA'S DIET PLAN</span>
+      </div>
+      <p class="text-xs text-slate-500">Custom tailored dashboard designed to elevate energy, curves, and muscle volume.</p>
+      
+      <!-- Special loving initials for PIAA -->
+      <div class="text-sm text-pink-400 font-semibold mt-2 flex items-center justify-center space-x-1.5">
+        <span>Made with</span>
+        <i class="fa-solid fa-heart text-rose-500 animate-bounce"></i>
+        <span>by Maan for his PIAA</span>
+      </div>
+
+      <div class="text-[11px] text-slate-600">
+        © 2026. Custom design engineered with healthy nutrition principles.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Internal Application Logic Script -->
+  <script>
+    // App State
+    let completedMeals = [];
+    let waterGlasses = 1;
+    let selectedPlateItems = [];
+    let totalPlateProtein = 0;
+    
+    // Gym Timer Variables
+    let timerInterval = null;
+    let timerSeconds = 3600; // 60 minutes
+    let isTimerRunning = false;
+
+    // Daily Motivational Quotes for Piaa
+    const motivationQuotes = [
+      { title: "Strength Over Everything!", text: "Building muscle means building freedom, health, and amazing posture!" },
+      { title: "A Nourished Piaa is Stronger!", text: "Eat up! Paneer, Soya and Sprouts are your building blocks for healthy curves." },
+      { title: "Hydration is Muscle's Best Friend!", text: "Every sip of water supports digestion, power output, and skin radiance." },
+      { title: "Gym consistency pays off!", text: "The compound lifts you perform at 7:00 PM are shaped directly by your 1:30 PM lunch!" },
+      { title: "Sleep triggers muscle building!", text: "Your Haldi Milk has anti-inflammatory compounds designed to let you wake up stronger." }
+    ];
+
+    // Grocery lists with active tracking
+    const groceryDatabase = [
+      { id: 'paneer', name: 'Premium Paneer (Cottage Cheese)', category: 'Protein', checked: false },
+      { id: 'soya', name: 'Soya Chunks (Dry)', category: 'Protein', checked: false },
+      { id: 'curd', name: 'Fresh Curd / Greek Yogurt', category: 'Protein', checked: false },
+      { id: 'sprouts', name: 'Sprouts (Moong/Kala Chana)', category: 'Protein', checked: false },
+      { id: 'tofu', name: 'Organic Tofu', category: 'Protein', checked: false },
+      { id: 'banana', name: 'Ripe Bananas (For shakes)', category: 'Carb', checked: false },
+      { id: 'almonds', name: 'California Almonds & Walnuts', category: 'Fat', checked: false },
+      { id: 'peanut-butter', name: 'Organic Peanut Butter', category: 'Fat', checked: false },
+      { id: 'haldi', name: 'Organic Haldi (For Turmeric Milk)', category: 'Recovery', checked: false },
+      { id: 'oats', name: 'Whole Rolled Oats', category: 'Carb', checked: false },
+    ];
+
+    // Initializer
+    window.onload = function() {
+      renderGroceryList();
+      updateDashboardStats();
+      newQuote();
+    };
+
+    // Tab Switching Mechanics
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.add('hidden');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-pink-600', 'shadow-sm', 'border', 'border-pink-100');
+        btn.classList.add('text-slate-600', 'hover:text-pink-600');
+      });
+
+      document.getElementById('pane-' + tabId).classList.remove('hidden');
+      const activeBtn = document.getElementById('tab-' + tabId);
+      activeBtn.classList.remove('text-slate-600', 'hover:text-pink-600');
+      activeBtn.classList.add('bg-white', 'text-pink-600', 'shadow-sm', 'border', 'border-pink-100');
+    }
+
+    // Interactive Confetti Pops
+    function triggerConfetti() {
+      confetti({
+        particleCount: 150,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#ec4899', '#f43f5e', '#ff7e5f', '#10b981', '#3b82f6']
+      });
+    }
+
+    // Interactive Meal Checklist Mechanics
+    function toggleMealComplete(mealId) {
+      const index = completedMeals.indexOf(mealId);
+      const card = document.getElementById(`meal-card-${mealId}`);
+      const btn = document.getElementById(`check-btn-${mealId}`);
+
+      if (index > -1) {
+        completedMeals.splice(index, 1);
+        card.classList.remove('bg-pink-50/50', 'border-pink-400');
+        btn.classList.remove('bg-pink-500', 'text-white', 'border-pink-500');
+        btn.classList.add('text-slate-300', 'border-pink-200');
+      } else {
+        completedMeals.push(mealId);
+        card.classList.add('bg-pink-50/50', 'border-pink-400');
+        btn.classList.remove('text-slate-300', 'border-pink-200');
+        btn.classList.add('bg-pink-500', 'text-white', 'border-pink-500');
+        
+        // Delightful confirmation burst
+        triggerConfetti();
+      }
+
+      updateDashboardStats();
+    }
+
+    // Dynamic Header & Insight Metrics Updater
+    function updateDashboardStats() {
+      const totalMeals = 9; // Number of milestones
+      const count = completedMeals.length;
+      
+      // Update top header bar
+      const navProgressPct = (count / totalMeals) * 100;
+      document.getElementById('nav-progress-bar').style.width = navProgressPct + '%';
+      document.getElementById('nav-progress-text').innerText = `${count}/${totalMeals}`;
+
+      // Update interactive tab insights
+      document.getElementById('insight-meals-text').innerText = `${Math.round(navProgressPct)}%`;
+      document.getElementById('insight-meals-bar').style.width = navProgressPct + '%';
+
+      // Update water hydration metrics
+      const waterPct = (waterGlasses / 8) * 100;
+      document.getElementById('insight-water-text').innerText = `${Math.round(waterPct)}%`;
+      document.getElementById('insight-water-bar').style.width = Math.min(waterPct, 100) + '%';
+    }
+
+    // Interactive Hydration Controller
+    function modifyWater(amount) {
+      waterGlasses = Math.max(0, waterGlasses + amount);
+      document.getElementById('water-count').innerText = waterGlasses;
+      
+      const pct = Math.min(100, Math.round((waterGlasses / 8) * 100));
+      document.getElementById('water-pct').innerText = pct + '%';
+      document.getElementById('water-wave').style.height = pct + '%';
+
+      // Animate the glass filling up
+      if (amount > 0) {
+        document.getElementById('water-wave').classList.add('scale-y-105');
+        setTimeout(() => {
+          document.getElementById('water-wave').classList.remove('scale-y-105');
+        }, 300);
+      }
+
+      // If user reaches 8 glasses target, celebrate!
+      if (waterGlasses === 8 && amount > 0) {
+        triggerConfetti();
+      }
+
+      updateDashboardStats();
+    }
+
+    // Protein Builder Section Interactive Calculator
+    function addProteinItem(name, grams) {
+      selectedPlateItems.push({ name, grams });
+      totalPlateProtein += grams;
+      
+      // Update displays
+      document.getElementById('plate-protein-value').innerText = totalPlateProtein;
+      
+      const targetGrams = 80;
+      const progressPct = Math.min(100, (totalPlateProtein / targetGrams) * 100);
+      document.getElementById('plate-progress-bar').style.width = progressPct + '%';
+      document.getElementById('plate-target-pct').innerText = `${Math.round(progressPct)}% Reached`;
+
+      // Update ingredient list visual display
+      renderSelectedList();
+      
+      // Add subtle particle effect inside visual plate representation
+      const plateContainer = document.getElementById('plate-items-container');
+      const bubble = document.createElement('span');
+      bubble.className = 'bg-pink-100 text-[10px] text-pink-700 font-bold px-2 py-0.5 rounded-full animate-bounce';
+      bubble.innerText = name;
+      plateContainer.appendChild(bubble);
+    }
+
+    function clearPlate() {
+      selectedPlateItems = [];
+      totalPlateProtein = 0;
+      document.getElementById('plate-protein-value').innerText = 0;
+      document.getElementById('plate-progress-bar').style.width = '0%';
+      document.getElementById('plate-target-pct').innerText = '0% Reached';
+      document.getElementById('plate-items-container').innerHTML = '';
+      renderSelectedList();
+    }
+
+    function renderSelectedList() {
+      const container = document.getElementById('selected-list');
+      if (selectedPlateItems.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-2">Select protein sources from left to populate your meal!</p>`;
+        return;
+      }
+
+      container.innerHTML = selectedPlateItems.map((item, index) => `
+        <div class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-100 text-xs text-slate-700">
+          <span class="font-bold">${item.name}</span>
+          <div class="flex items-center space-x-2">
+            <span class="font-black text-pink-500">${item.grams}g</span>
+            <button onclick="removeSelectedListItem(${index})" class="text-rose-400 hover:text-rose-600"><i class="fa-solid fa-trash-can"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeSelectedListItem(index) {
+      const removed = selectedPlateItems.splice(index, 1)[0];
+      totalPlateProtein -= removed.grams;
+      
+      // Re-trigger visual updates
+      document.getElementById('plate-protein-value').innerText = totalPlateProtein;
+      const targetGrams = 80;
+      const progressPct = Math.min(100, (totalPlateProtein / targetGrams) * 100);
+      document.getElementById('plate-progress-bar').style.width = progressPct + '%';
+      document.getElementById('plate-target-pct').innerText = `${Math.round(progressPct)}% Reached`;
+      
+      renderSelectedList();
+    }
+
+    // Tab 3 Grocery Builder mechanics
+    function renderGroceryList() {
+      const container = document.getElementById('grocery-items-box');
+      container.innerHTML = groceryDatabase.map((item) => `
+        <div onclick="toggleGrocery('${item.id}')" class="flex items-center justify-between p-3 rounded-2xl border ${item.checked ? 'bg-pink-50/50 border-pink-300 line-through text-slate-400' : 'bg-slate-50 border-slate-100 text-slate-700'} cursor-pointer hover:border-pink-300 transition-all duration-150">
+          <div class="flex items-center space-x-3">
+            <div class="w-5 h-5 rounded-md border-2 ${item.checked ? 'border-pink-500 bg-pink-500 text-white' : 'border-slate-300'} flex items-center justify-center text-xs">
+              ${item.checked ? '<i class="fa-solid fa-check"></i>' : ''}
+            </div>
+            <span class="text-xs font-bold">${item.name}</span>
+          </div>
+          <span class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${item.category === 'Protein' ? 'bg-orange-100 text-orange-700' : 'bg-pink-100 text-pink-700'}">${item.category}</span>
+        </div>
+      `).join('');
+
+      // Update checks counting display
+      const checkedCount = groceryDatabase.filter(g => g.checked).length;
+      document.getElementById('grocery-checked-count').innerText = checkedCount;
+    }
+
+    function toggleGrocery(id) {
+      const item = groceryDatabase.find(g => g.id === id);
+      if (item) {
+        item.checked = !item.checked;
+        renderGroceryList();
+      }
+    }
+
+    function clearCompletedGrocery() {
+      groceryDatabase.forEach(g => g.checked = false);
+      renderGroceryList();
+    }
+
+    // Quotes Rotator Engine
+    function newQuote() {
+      const rand = Math.floor(Math.random() * motivationQuotes.length);
+      document.getElementById('quote-title').innerText = `"${motivationQuotes[rand].title}"`;
+      document.getElementById('quote-text').innerText = motivationQuotes[rand].text;
+    }
+
+    // Gym Active Timer Control
+    function toggleGymTimer() {
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        document.getElementById('btn-timer-toggle').innerHTML = `<i class="fa-solid fa-play"></i> <span>Resume Session</span>`;
+        document.getElementById('timer-status').innerHTML = `<i class="fa-solid fa-circle text-amber-500 mr-1 text-[10px] animate-pulse"></i> Paused`;
+        isTimerRunning = false;
+      } else {
+        document.getElementById('btn-timer-toggle').innerHTML = `<i class="fa-solid fa-pause"></i> <span>Pause Timer</span>`;
+        document.getElementById('timer-status').innerHTML = `<i class="fa-solid fa-circle text-emerald-500 mr-1 text-[10px] animate-pulse"></i> Lifting Hard!`;
+        isTimerRunning = true;
+
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            document.getElementById('workout-timer-display').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+          } else {
+            clearInterval(timerInterval);
+            document.getElementById('workout-timer-display').innerText = "00:00";
+            document.getElementById('timer-status').innerText = "Workout Done!";
+            triggerConfetti();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetGymTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerSeconds = 3600;
+      document.getElementById('workout-timer-display').innerText = "60:00";
+      document.getElementById('btn-timer-toggle').innerHTML = `<i class="fa-solid fa-play"></i> <span>Start Session</span>`;
+      document.getElementById('timer-status').innerHTML = `<i class="fa-solid fa-circle text-orange-500 mr-1 text-[10px] animate-pulse"></i> Ready to Gym`;
+    }
+  </script>
+</body>
+</html>
